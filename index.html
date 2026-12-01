@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xadrez Professor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">♟ Xadrez Professor</div>
+    <span class="tagline">Aprenda a pensar, não apenas a mover peças.</span>
+  </header>
+  <main class="layout">
+    <section class="game-panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">SALA DE TREINO</p><h1>Partida com o treinador</h1></div>
+        <span class="elo-badge">Nível-alvo: ~2000</span>
+      </div>
+      <div class="controls">
+        <label>Você joga de
+          <select id="color"><option value="white">Brancas</option><option value="black">Pretas</option></select>
+        </label>
+        <label>Nível do motor
+          <input id="elo" type="number" min="1350" max="2850" value="2000">
+        </label>
+        <button id="new-game">Nova partida</button>
+      </div>
+      <div class="board-wrap">
+        <div id="board" aria-label="Tabuleiro de xadrez"></div>
+      </div>
+      <div class="board-actions">
+        <button id="undo" class="secondary">Limpar seleção</button>
+        <button id="analyze" class="secondary">Revisar partida</button>
+      </div>
+      <p id="status" class="status">Inicie uma partida. Se o motor não estiver configurado, a API avisará.</p>
+    </section>
+    <aside class="coach-panel">
+      <p class="eyebrow">SEU PROFESSOR</p>
+      <h2>Comentário do treinador</h2>
+      <div id="coach-message" class="coach-message">
+        <p>Uma boa partida começa com boas perguntas.</p>
+        <p>Depois de cada lance, vamos observar ameaças, atividade das peças, estrutura de peões e planos.</p>
+      </div>
+      <h3>Conceitos da posição</h3>
+      <div id="tags" class="tags"><span>Desenvolvimento</span><span>Centro</span><span>Plano</span></div>
+      <h3>Histórico</h3>
+      <ol id="history" class="history"></ol>
+    </aside>
+  </main>
+  <footer>Projeto educacional open-source • versão inicial 0.1.0</footer>
+  <script src="app.js"></script>
+</body>
+</html>
